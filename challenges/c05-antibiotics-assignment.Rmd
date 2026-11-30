@@ -42,7 +42,7 @@ define how you will be graded, both on an individual and team basis.
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|-------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -150,11 +150,12 @@ df_antibiotics %>%
     names_to = "antibiotic",
     values_to = "mic"
   ) %>%
-  ggplot(aes(x = bacteria,y = mic, fill = antibiotic)) +
+  ggplot(aes(x = bacteria, y = mic, fill = antibiotic)) +
   geom_col(position = "dodge") +
   geom_hline(yintercept = 0.1, linetype = "dashed") +
   scale_y_log10() +
-  facet_wrap(~gram) 
+  facet_wrap(~gram, scales = "free_x") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
 ```
 
 #### Visual 3 (Some variables)
@@ -260,13 +261,13 @@ helping to answer this question?
 
 \- Visual 1
 
- - Why?
+- Why?
 
- - Every antibiotic gets its own panel with a dashed line at 0.1, so I
-can tell which drugs work on which bacteria by checking whether each
-labeled point falls left of the line. Color shows Gram stain, and
-because the names are alphabetical, bacteria from the same genus end up
-next to each other. 
+- Every antibiotic gets its own panel with a dashed line at 0.1, so I
+  can tell which drugs work on which bacteria by checking whether each
+  labeled point falls left of the line. Color shows Gram stain, and
+  because the names are alphabetical, bacteria from the same genus end
+  up next to each other. 
 
 #### Guiding Question 2
 
@@ -293,11 +294,11 @@ helping to answer this question?
 
 \- Why?
 
- - In the penicillin vs. neomycin scatterplot, Diplococcus pneumoniae
-sits in the top-left corner right next to Streptococcus hemolyticus and
-Streptococcus viridans. Streptococcus fecalis lands nowhere near them,
-down by the Gram-negative bacteria, which fits with it being renamed to
-Enterococcus later. 
+- In the penicillin vs. neomycin scatterplot, Diplococcus pneumoniae
+  sits in the top-left corner right next to Streptococcus hemolyticus
+  and Streptococcus viridans. Streptococcus fecalis lands nowhere near
+  them, down by the Gram-negative bacteria, which fits with it being
+  renamed to Enterococcus later. 
 
 # References
 

@@ -191,11 +191,12 @@ df_antibiotics %>%
     names_to = "antibiotic",
     values_to = "mic"
   ) %>%
-  ggplot(aes(x = bacteria,y = mic, fill = antibiotic)) +
+  ggplot(aes(x = bacteria, y = mic, fill = antibiotic)) +
   geom_col(position = "dodge") +
   geom_hline(yintercept = 0.1, linetype = "dashed") +
   scale_y_log10() +
-  facet_wrap(~gram) 
+  facet_wrap(~gram, scales = "free_x") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.2-1.png)<!-- -->
