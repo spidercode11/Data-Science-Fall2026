@@ -579,10 +579,17 @@ df_data %>%
 
 - What *overall* trend do you see between `SE` and population? Why might
   this trend exist?
-  - Every panel trends down. The standard error falls as population
-    rises, and on log-log axes it’s close to a straight line. Across the
-    full population range (about 1,000 to 10 million), the SE drops from
-    roughly \$10–20k to under \$1k.
+  - Every panel (one for each family size, from 2-person up to
+    7-or-more-person families) trends down. As county population goes
+    up, the standard error of median income goes down, and on log-log
+    axes it’s close to a straight line. Across the full population range
+    (about 1,000 to 10 million), the SE drops from roughly \$10–20k to
+    under \$1k. I think this is because the ACS is a survey, so it only
+    samples some households in each county. Bigger counties get more
+    households in the sample, and SE gets smaller as the sample gets
+    bigger (SE = sd / sqrt(n)). Small counties might only have a handful
+    of families sampled in each category, so their numbers are a lot
+    less certain.
 - What does this *overall* trend tell you about the relative ease of
   studying small vs large counties?
   - Large counties are a lot easier to study. Their standard errors are
