@@ -153,14 +153,12 @@ value for `names_to`.
 df_stang_long <-
   df_stang %>%
   pivot_longer(
-    names_to = c(".value" , "angle") ,
+    names_to = c(".value", "angle"),
     names_sep = "_",
     cols = c(-thick, -alloy)
   ) %>%
-  
-mutate (angle = as.integer(angle)) %>%  
-  filter(E > 0, nu > 0) 
-
+  mutate(angle = as.integer(angle)) %>%
+  filter(E > 0, nu > 0)
 df_stang_long
 ```
 
@@ -317,11 +315,13 @@ df_stang_long %>%
 
 **Observations**:
 
-- There seems to be a loose positive cooraletion between E and nu,
-  however it seems the relationship is more driven by the thickness of
-  the alloy higher thickness has noticeably lower E and Nu but lower
-  thickness has no clear relationship. Having more data on other alloy
-  would show a more clear relationship between E and Nu.
+- The data only includes one alloy, al_24st, so we can’t tell if E and
+  nu are related across different alloys. For that, we’d need to test
+  other alloys, like other aluminum alloys, steels, or titanium, and see
+  whether alloys with a higher E tend to have a higher or lower nu.
+  Testing more al_24st specimens would also answer whether thickness
+  drives a relationship between E and nu. To check that, we’d need
+  specimens of al_24st at more thicknesses than the four tested here.
 
 ### **q4** Consider the following statement:
 
