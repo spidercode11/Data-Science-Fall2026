@@ -445,7 +445,11 @@ df_sample_random %>%
 - Is there any reason that people with the same last name might tend to
   *live near each other*?
   - Yes. Kids usually have the same last name as at least one parent, so
-    a single house can hold a lot of people with one name.
+    a single house can hold a lot of people with one name. Some last
+    names are also more common in certain cultural or immigrant
+    communities that tend to live in the same neighborhoods, so even
+    unrelated families with the same name can end up living near each
+    other.
 
 You should have found some difference between the sequential and random
 samples. This is because we’re only working with a *sample*—a limited

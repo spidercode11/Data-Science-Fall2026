@@ -28,7 +28,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -256,7 +256,7 @@ df_sample_random %>%
 - Did you find any highly prevalent names using `df_sample_random` that you *didn't* find in q3 (using `df_sample_seq`)? Write them here.
   - Yes. Sato is the most common name in the random sample at 9 of 67 people (about 13%), but it showed up only once in the sequential sample. Collins (6 people, about 9%), Jensen (5, about 7.5%) and Wilson (4, about 6%).
 - Is there any reason that people with the same last name might tend to *live near each other*?
-  - Yes. Kids usually have the same last name as at least one parent, so a single house can hold a lot of people with one name.
+  - Yes. Kids usually have the same last name as at least one parent, so a single house can hold a lot of people with one name. Some last names are also more common in certain cultural or immigrant communities that tend to live in the same neighborhoods, so even unrelated families with the same name can end up living near each other.
 
 You should have found some difference between the sequential and random samples. This is because we're only working with a *sample*---a limited number of observations from the entire population. We could go to every single house in Helvig and determine *exactly* how many people of each name there are (that's called a *census*), but the point of statistical inference is that we can make statements about a population using only a sample. What makes statistical inference powerful is that we can determine *how confident* we should be in our results, based on the size of our sample.
 
