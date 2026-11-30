@@ -602,7 +602,23 @@ df_normalized %>%
 **Observations**:
 
 - (Note your observations here!)
+
+- All of the counties in both top 10 lists are small, from 102 to about
+  18,000 people. Their rates are way above the q6 means: about 2 to 2.8
+  times the average for cases (24,774) except for Loving, and 2.5 to 3.6
+  times the average for deaths (375).
+
+- Loving County, TX stands out the most, with 192,157 cases per 100,000.
+  That’s more cases than the 102 people who live there. It might be
+  reinfections, or people who don’t live there, like oil field workers,
+  getting counted in the county.
+
+- With populations this small, a handful of cases or deaths can make the
+  rate jump a lot. So I wouldn’t call these the “worst hit” counties
+  without checking the raw counts first.
+
 - When did these “largest values” occur?
+
   - On the last date in the data (2022-05-13). The counts are
     cumulative, so each county’s highest value is on the final day.
 
@@ -651,7 +667,14 @@ df_normalized %>%
 The smallest counties are all over the place, with death rates anywhere
 from 0 to about 1,350 per 100,000. Counties with over a million people
 stay between 150 and 450. I think part of that is just math: in a tiny
-county, a couple of deaths can move the rate a lot.
+county, a couple of deaths can move the rate a lot. I checked this by
+turning some of the rates back into actual counts. Loving County’s 980
+deaths per 100,000 is really just 1 death out of 102 people. McMullen
+has the highest rate at 1,360, which works out to about 9 deaths out of
+662 people. That’s why every county in my q7 deaths top 10 is small, and
+why the big counties stay near the mean of 375. Some small counties
+might also be high for real reasons, like older populations or being far
+from a hospital, but I’d need age or hospital data to know for sure.
 
 ### Aside: Some visualization tricks
 
