@@ -246,18 +246,14 @@ Let’s try to distinguish between these two possibilities.
 ``` r
 ## TODO: Determine the factor levels for subject_race and raw_Race
 
-race_subject <- df_data %>% pull(subject_race) %>% unique() %>% as.character()
-race_raw     <- df_data %>% pull(raw_Race) %>% unique()
-
-race_subject
+df_data %>% pull(subject_race) %>% levels()
 ```
 
-    ## [1] "white"                  "hispanic"               "black"                 
-    ## [4] "asian/pacific islander" "other"                  NA                      
-    ## [7] "unknown"
+    ## [1] "asian/pacific islander" "black"                  "hispanic"              
+    ## [4] "white"                  "other"                  "unknown"
 
 ``` r
-race_raw
+df_data %>% pull(raw_Race) %>% unique()
 ```
 
     ## [1] "White"                                        
@@ -270,79 +266,26 @@ race_raw
     ## [8] "None - for no operator present citations only"
     ## [9] "A"
 
-``` r
-## Overlap and difference (direct comparison)
-intersect(race_subject, race_raw)
-```
-
-    ## [1] NA
-
-``` r
-setdiff(race_subject, race_raw)
-```
-
-    ## [1] "white"                  "hispanic"               "black"                 
-    ## [4] "asian/pacific islander" "other"                  "unknown"
-
-``` r
-setdiff(race_raw, race_subject)
-```
-
-    ## [1] "White"                                        
-    ## [2] "Hispanic"                                     
-    ## [3] "Black"                                        
-    ## [4] "Asian or Pacific Islander"                    
-    ## [5] "Middle Eastern or East Indian (South Asian)"  
-    ## [6] "American Indian or Alaskan Native"            
-    ## [7] "None - for no operator present citations only"
-    ## [8] "A"
-
-``` r
-## Same comparison with capitalization removed
-intersect(race_subject, str_to_lower(race_raw))
-```
-
-    ## [1] "white"    "hispanic" "black"    NA
-
-``` r
-setdiff(race_subject, str_to_lower(race_raw))
-```
-
-    ## [1] "asian/pacific islander" "other"                  "unknown"
-
-``` r
-setdiff(str_to_lower(race_raw), race_subject)
-```
-
-    ## [1] "asian or pacific islander"                    
-    ## [2] "middle eastern or east indian (south asian)"  
-    ## [3] "american indian or alaskan native"            
-    ## [4] "none - for no operator present citations only"
-    ## [5] "a"
-
 **Observations**:
 
 - What are the unique values for `subject_race`?
-  - subject_race has 7 unique values: white, hispanic, black,
-    asian/pacific islander, other, unknown, and NA. They’re all
-    lowercase, standardized categories.
+  - subject_race has 6 levels: asian/pacific islander, black, hispanic,
+    white, other, and unknown. Some stops also have missing values (NA).
 - What are the unique values for `raw_Race`?
   - raw_Race has 9 unique values: White, Hispanic, Black, Asian or
     Pacific Islander, Middle Eastern or East Indian (South Asian),
     American Indian or Alaskan Native, None - for no operator present
     citations only, A, and NA.
 - What is the overlap between the two sets?
-  - Compared directly, the only shared value is NA, because the
-    capitalization differs. After converting raw_Race to lowercase, they
-    share white, hispanic, black, and NA.
+  - Four races appear in both columns: white, black, hispanic, and
+    asian/pacific islander. raw_Race writes them with capital letters,
+    and writes Asian or Pacific Islander instead of asian/pacific
+    islander, but they are the same groups.
 - What is the difference between the two sets?
-  - Lowercasing raw_Race doesn’t fully line the two columns up.
-    subject_race still has asian/pacific islander, other, and unknown,
-    and none of those appear in raw_Race. Going the other way, raw_Race
-    has asian or pacific islander, which is the same group with a
-    slightly different spelling. It also has middle eastern or east
-    indian (south asian), american indian or alaskan native, none - for
-    no operator present citations only, and a.
+  - subject_race has other and unknown, which do not appear in raw_Race.
+    raw_Race has Middle Eastern or East Indian (South Asian), American
+    Indian or Alaskan Native, None - for no operator present citations
+    only, and A, which do not appear in subject_race.
 
 ### **q4** Check whether `subject_race` and `raw_Race` match for a large fraction of cases. Which of the two hypotheses above is most likely, based on your results?
 
@@ -412,20 +355,43 @@ which is most plausible, based on your results?
 
 ``` r
 df_data %>%
+  filter(!is.na(subject_age)) %>%
   group_by(subject_age) %>%
   summarize(
     arrest_rate = mean(arrest_made, na.rm = TRUE),
     n = n()
   ) %>%
   ggplot(aes(subject_age, arrest_rate)) +
-  geom_point() +
+  geom_line() +
   labs(x = "Subject age", y = "Arrest rate")
 ```
 
-    ## Warning: Removed 1 row containing missing values or values outside the scale range
-    ## (`geom_point()`).
-
 ![](c12-policing-assignment_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+
+``` r
+## Check how many stops there are at the youngest and oldest ages
+df_data %>%
+  count(subject_age) %>%
+  filter(subject_age < 18 | subject_age > 88)
+```
+
+    ## # A tibble: 14 × 2
+    ##    subject_age     n
+    ##          <int> <int>
+    ##  1          10   398
+    ##  2          11   397
+    ##  3          12   262
+    ##  4          13   206
+    ##  5          14   306
+    ##  6          15   474
+    ##  7          16  2049
+    ##  8          17 17513
+    ##  9          89   175
+    ## 10          90   125
+    ## 11          91    63
+    ## 12          92    45
+    ## 13          93    17
+    ## 14          94     5
 
 ``` r
 df_data %>%
@@ -459,9 +425,11 @@ df_data %>%
 **Observations**:
 
 - How does `arrest_rate` tend to vary with `subject_age`?
-  - Arrest rate climbs to a peak of about 3.5% around ages 27 to 30,
-    then falls steadily to near zero after 75. The very young and very
-    old ages are noisy, probably because those groups have few stops.
+  - Arrest rate peaks at about 3.5% around ages 27 to 30, then drops to
+    a local low near zero by the mid 70s. There are two other peaks at
+    the ends of the age range: about 9% around age 15, the highest on
+    the graph, and about 2% around age 92. Few drivers that young or old
+    get stopped, so those spikes are probably noise from small counts.
 - How does `arrest_rate` tend to vary with `subject_sex`?
   - Men are arrested at about twice the rate of women (around 3.2%
     vs. 1.5%). Stops with no recorded sex have the lowest rate, around
@@ -568,19 +536,6 @@ fit_q7 %>% tidy()
     ## 4 subject_racehispanic   0.893   0.00859      104.  0        
     ## 5 subject_sexfemale     -0.755   0.00910      -83.0 0
 
-``` r
-fit_q7 %>% tidy()
-```
-
-    ## # A tibble: 5 × 5
-    ##   term                 estimate std.error statistic   p.value
-    ##   <chr>                   <dbl>     <dbl>     <dbl>     <dbl>
-    ## 1 (Intercept)           -3.05    0.0109      -279.  0        
-    ## 2 subject_age           -0.0142  0.000280     -50.5 0        
-    ## 3 subject_raceblack      0.380   0.0103        37.0 3.12e-299
-    ## 4 subject_racehispanic   0.893   0.00859      104.  0        
-    ## 5 subject_sexfemale     -0.755   0.00910      -83.0 0
-
 **Observations**:
 
 - Which `subject_race` level has the highest probability of being
@@ -643,9 +598,14 @@ fit_q8 %>% tidy()
 
 - How does controlling for found contraband affect the `subject_race`
   terms in the model?
-  - Both race terms shrink a lot. Hispanic drops from +0.89 to +0.22,
-    and black falls to about −0.05, which is basically zero. Most of the
-    racial gap in arrests goes away once contraband is accounted for.
+  - With contraband in the model, the black term drops from +0.38 to
+    about -0.05 (p-value around 0.06), so it isn’t clearly different
+    from zero and most of the black-white gap goes away. The hispanic
+    term shrinks from +0.89 to +0.22 but stays clearly positive (p-value
+    around 1e-20), so hispanic subjects still have higher arrest odds
+    than white subjects. This model also only uses searched stops, since
+    contraband_found is missing otherwise, so it isn’t a direct
+    comparison to q7.
 - What does the *finding of contraband* tell us about the stop? What
   does it *not* tell us about the stop?
   - It tells us there was probably an arrestable offense. It doesn’t
