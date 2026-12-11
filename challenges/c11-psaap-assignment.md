@@ -695,11 +695,18 @@ df_design <- tibble(x = 1, L = 0.2, W = 0.04, U_0 = 1.0)
 # NOTE: This is the level the "probability" level customer wants
 pr_level <- 0.8
 
-## TODO: Fit a model, assess the uncertainty in your prediction, 
+## TODO: Fit a model, assess the uncertainty in your prediction,
 fit_q6 <-
   df_train %>%
   lm(formula = T_norm ~ x + L + W + U_0)
 
+## Quantify how much variation the model explains on the validation data
+rsquare(fit_q6, df_validate)
+```
+
+    ## [1] 0.6759518
+
+``` r
 ## Check the prediction intervals on the validation data
 df_validate %>%
   add_uncertainties(fit_q6, interval = "prediction", level = pr_level) %>%
@@ -710,6 +717,17 @@ df_validate %>%
     ##   coverage
     ##      <dbl>
     ## 1    0.933
+
+``` r
+## Check the range of velocities in the data vs. the design value
+df_psaap %>%
+  summarize(U_0_min = min(U_0), U_0_max = max(U_0))
+```
+
+    ## # A tibble: 1 × 2
+    ##   U_0_min U_0_max
+    ##     <dbl>   <dbl>
+    ## 1    1.67    2.58
 
 ``` r
 ## Prediction interval at the design point
@@ -725,10 +743,11 @@ df_design %>%
 **Recommendation**:
 
 - How much do you trust your model? Why?
-  - I only trust it somewhat. It explains about two thirds of the
-    variation on the validation data, and the intervals held up pretty
-    well there. The problem is that the design uses a velocity of 1.0,
-    while the slowest run in the data is about 1.67, so the model is
+  - I only trust it somewhat. On the validation data the model has an R
+    squared of 0.676, so it explains about 68% of the variation in
+    T_norm. The 80% prediction intervals covered 0.93 of the validation
+    cases. The problem is that the design uses a velocity of 1.0, while
+    the slowest run in the data is about 1.67, so the model is
     predicting outside anything it was trained on.
 - What kind of interval—confidence or prediction—would you use for this
   task, and why?
